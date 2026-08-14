@@ -43,6 +43,7 @@ struct PersistenceController {
     //The thing that holds the stuff (the database)
     let container: NSPersistentContainer
 
+    //Just a regular init function
     init(inMemory: Bool = false) {
         container = NSPersistentContainer(name: "Dex")
         if inMemory {
@@ -50,9 +51,11 @@ struct PersistenceController {
         }
         container.loadPersistentStores(completionHandler: { (storeDescription, error) in
             if let error = error as NSError? {
-                fatalError("Unresolved error \(error), \(error.userInfo)")
+                print(error)
             }
         })
-        container.viewContext.automaticallyMergesChangesFromParent = true
+        
+    container.viewContext.mergePolicy = NSMergePolicy.mergeByPropertyStoreTrump
+    container.viewContext.automaticallyMergesChangesFromParent = true
     }
 }
