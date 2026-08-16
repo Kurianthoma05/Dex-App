@@ -32,6 +32,8 @@ struct PersistenceController {
     
         newPokemon.shiny = URL(string:  "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/1.png")
         
+        newPokemon.favorite = false // added from gemini
+        
         do {
             try viewContext.save()
         } catch {
