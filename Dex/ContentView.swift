@@ -16,12 +16,28 @@ struct ContentView: View {
         animation: .default)
     private var pokedex: FetchedResults<Pokemon>
     
+    @State private var searchText = ""
+    
     let fetcher = FetchService()
+    
+    private var dynamicPredicate: NSPredicate{
+        var predicates : [NSPredicate] = []
+        
+        // Search Predicate
+        if !searchText.isEmpty{
+            predicates.append(NSPredicate(format: "name contains[c] %@", searchText))
+        }
+        
+        // Filter by favourite Predicate
+        
+        //Combine Predicates
+        return NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
+    }
 
     var body: some View {
         NavigationStack {
             List {
-                ForEach(pokedex) { pokemon in
+                ForEach(pokedex){ pokemon in
                 NavigationLink (value: pokemon) {
         AsyncImage(url: pokemon.sprite){image in
                   image
@@ -46,10 +62,7 @@ struct ContentView: View {
                             .padding(.vertical,5)
             .background(Color(type.capitalized))
             .clipShape(.capsule)
-                            
-                                
-                                
-                                
+                        
                             }
                         }
                     }
@@ -59,6 +72,16 @@ struct ContentView: View {
                 
             }
             .navigationTitle("Pokedex")
+    .searchable(text: $searchText, prompt:"Find a Pokemon")
+    .autocorrectionDisabled()
+       
+            
+    .onChange(of: searchText){
+        pokedex.nsPredicate = dynamicPredicate 
+    }
+
+            
+            
             .navigationDestination(for: Pokemon.self) { pokemon in
                 Text(pokemon.name ?? "no name")
             }
