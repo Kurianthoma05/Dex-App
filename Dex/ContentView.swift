@@ -1,3 +1,4 @@
+
 //
 //  ContentView.swift
 //  Dex
@@ -10,7 +11,7 @@ import CoreData
 
 struct ContentView: View {
     @Environment(\.managedObjectContext) private var viewContext
-
+    
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \Pokemon.id, ascending: true)],
         animation: .default)
@@ -31,14 +32,14 @@ struct ContentView: View {
         
         // Filter by favourite Predicate
         if filterByFavorites{
-        predicates.append(NSPredicate(format: "favorite == %d", true))
+            predicates.append(NSPredicate(format: "favorite == %d", true))
         }
         
         
         //Combine Predicates
         return NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
     }
-
+    
     var body: some View {
         if pokedex.isEmpty{
             ContentUnavailableView {
@@ -46,12 +47,12 @@ struct ContentView: View {
             } description: {
                 Text("There aren't any Pokemon yet .\nFetch some pokemon to get started!")
             } actions: {
-      Button("Fetch Pokemon", systemImage:"antenna.radiowaves.left.and.right"){
+                Button("Fetch Pokemon", systemImage:"antenna.radiowaves.left.and.right"){
                     getPokemon(from: 1)
                 }
                 .buttonStyle(.borderedProminent)
             }
-
+            
         }
         else{
             NavigationStack {
@@ -94,20 +95,33 @@ struct ContentView: View {
                                 }
                                 
                             }
+                            .swipeActions{
+                                Button(pokemon.favorite ? "Remove from the favorites" : "Add to the Favorities",systemName: "star"){
+                                    pokemon.favorite.toggle()
+                                    
+                                    do{
+                                        try viewContext.save()
+                                    }
+                                    catch{
+                                        print(error)
+                                    }
+                                }
+                                .tint(pokemon.favorite? .gray, <#label#>: .yellow)
+                            }
                         }
                     } footer:{
                         if pokedex.count<151{
                             ContentUnavailableView {
                                 Label("Missing Pokemon", image: .nopokemon)
                             } description: {
-                    Text("The Fetch was interrupted \n Fetch the rest of the pokemon!")
+                                Text("The Fetch was interrupted \n Fetch the rest of the pokemon!")
                             } actions: {
                                 Button("Fetch Pokemon", systemImage:"antenna.radiowaves.left.and.right"){
                                     getPokemon(from: pokedex.count + 1)
                                 }
-                        .buttonStyle(.borderedProminent)
+                                .buttonStyle(.borderedProminent)
                             }
-
+                            
                         }
                     }
                 }
