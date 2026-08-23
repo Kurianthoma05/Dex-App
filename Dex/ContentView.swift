@@ -91,6 +91,8 @@ struct ContentView: View {
                                 favoriteButton(for: pokemon)
                             }
                     }
+                    
+                    
                 } footer: {
                     missingPokemonView
                 }
@@ -240,15 +242,22 @@ struct PokemonRow: View {
         NavigationLink(value: pokemon) {
             
             HStack {
-                
-                AsyncImage(url: pokemon.spriteURL) { image in
-                    image
+                if pokemon.sprite == nil{
+                    AsyncImage(url: pokemon.spriteURL) { image in
+                        image
+                            .resizable()
+                            .scaledToFit()
+                    } placeholder: {
+                        ProgressView()
+                    }
+                    .frame(width: 100, height: 100)
+                } else{
+                    pokemon.spriteImage
                         .resizable()
                         .scaledToFit()
-                } placeholder: {
-                    ProgressView()
+                        .frame(width: 100, height: 100)
                 }
-                .frame(width: 100, height: 100)
+                
                 
                 VStack(alignment: .leading, spacing: 8) {
                     
