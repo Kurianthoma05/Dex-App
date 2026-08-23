@@ -70,6 +70,10 @@ struct FetchedPokemon: Decodable{
             decodedTypes.append(type)
         }
         
+        // to change the tpe when 2 tpes are there( whre noraml is the 1st on)
+        if decodedTypes.count == 2 && decodedTypes[0] == "normal" {
+            decodedTypes.swapAt(0, 1)
+        }
         
      types = decodedTypes
         
