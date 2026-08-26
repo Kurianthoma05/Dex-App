@@ -101,8 +101,15 @@ struct PokemonDetail: View {
     }
 }
 
+//#Preview {
+//    NavigationStack{
+//        PokemonDetail(pokemon: PersistenceController.previewPokemon)
+//    }
+//}
+
 #Preview {
-    NavigationStack{
+    NavigationStack {
         PokemonDetail(pokemon: PersistenceController.previewPokemon)
     }
+    .modelContainer(PersistenceController.preview)
 }
